@@ -152,7 +152,7 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
 
 function FoodItem({ food, onPick }: { food: Food; onPick: () => void }) {
   return (
-    <button type="button" className={s.item} onClick={onPick}>
+    <button type="button" className={s.item} onClick={onPick} aria-label={foodLabel(food)}>
       <span>
         <span className={s.name}>{food.subkind || food.kind}</span>
         {food.isAlcohol ? <span className="swatch alcohol" style={{ marginLeft: 8 }} /> : null}

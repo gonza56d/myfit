@@ -33,7 +33,13 @@ export function SectionList({ sections, heavyKinds, onEdit }: Props) {
               </span>
             </div>
             {sec.entries.map((e) => (
-              <button key={e.id} type="button" className={s.entry} onClick={() => onEdit(e)}>
+              <button
+                key={e.id}
+                type="button"
+                className={s.entry}
+                onClick={() => onEdit(e)}
+                aria-label={`${S.entry.edit}: ${e.kind}${e.subkind ? ` ${e.subkind}` : ''}, ${fmtAmount(e.amount, e.unit)}, ${fmtKcal(e.macros.kcal)} kcal`}
+              >
                 <span className={s.title}>
                   {e.kind}
                   {e.isAlcohol ? <IconDrink className={s.alc} aria-label={S.day.alcohol} /> : null}

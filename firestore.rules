@@ -8,13 +8,17 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    // The profile document: never deletable, even by its owner.
     match /users/{uid} {
       allow read, create, update: if isOwner(uid);
       allow delete: if false;
+    }
 
-      match /{document=**} {
-        allow read, write: if isOwner(uid);
-      }
+    // Everything under the profile (foods, days, entries, …). Written as
+    // {collection}/{document=**} on purpose: a bare {document=**} here would
+    // also match /users/{uid} itself (** matches zero segments) and re-allow delete.
+    match /users/{uid}/{collection}/{document=**} {
+      allow read, write: if isOwner(uid);
     }
 
     match /{document=**} {

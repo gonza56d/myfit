@@ -48,7 +48,6 @@ export function DayChart({ points, metric, slots, title }: Props) {
     const dayIndex = Math.floor((startOfDay(p.startedAt) - startOfDay(first)) / 86_400_000)
     return Math.min(slots - 1, Math.max(0, dayIndex + (slots - 1 - spanDays(points))))
   }
-  const span = spanDays(points)
   const selected = sel !== null ? points[sel] : null
 
   return (
