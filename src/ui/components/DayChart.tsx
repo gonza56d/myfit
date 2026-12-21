@@ -7,7 +7,10 @@ import s from './DayChart.module.css'
 interface Props {
   points: ReportPoint[]
   metric: 'kcal' | 'protein'
+  /** number of day slots in the period */
   slots: number
+  /** local midnight the period starts at; slot i is rangeFrom + i days */
+  rangeFrom: Date
   title: string
 }
 
@@ -27,7 +30,7 @@ function niceMax(v: number): number {
  * Column chart, one slot per day of the period (empty slots stay empty).
  * kcal: stacked food + alcohol with a 2px surface gap; dashed objective reference line.
  */
-export function DayChart({ points, metric, slots, title }: Props) {
+export function DayChart({ points, metric, slots, rangeFrom, title }: Props) {
   const [sel, setSel] = useState<number | null>(null)
   const plotW = W - PAD.left - PAD.right
   const plotH = H - PAD.top - PAD.bottom
@@ -42,12 +45,12 @@ export function DayChart({ points, metric, slots, title }: Props) {
   const y = (v: number) => PAD.top + plotH - (v / yMax) * plotH
   const ticks = [0, yMax / 2, yMax]
 
-  // place each point in its slot by position from the period start (points are oldest first, one per day doc)
-  const slotOf = (p: ReportPoint) => {
-    const first = points[0]?.startedAt ?? p.startedAt
-    const dayIndex = Math.floor((startOfDay(p.startedAt) - startOfDay(first)) / 86_400_000)
-    return Math.min(slots - 1, Math.max(0, dayIndex + (slots - 1 - spanDays(points))))
-  }
+  // slot i = rangeFrom + i days; a day doc lands in the slot of the local date it started
+  const slotOf = (p: ReportPoint) =>
+    Math.min(
+      slots - 1,
+      Math.max(0, Math.floor((startOfDay(p.startedAt) - startOfDay(rangeFrom)) / 86_400_000)),
+    )
   const selected = sel !== null ? points[sel] : null
 
   return (
@@ -137,12 +140,8 @@ export function DayChart({ points, metric, slots, title }: Props) {
         {Array.from({ length: slots }, (_, i) => i).map((i) => {
           const show = slots <= 7 || i % 5 === slots % 5
           if (!show) return null
-          const d = new Date()
-          d.setDate(d.getDate() - (slots - 1 - i))
-          const label =
-            slots <= 7
-              ? fmtWeekday(dateForSlot(points, i, slots, span))
-              : String(dateForSlot(points, i, slots, span).getDate())
+          const date = dateForSlot(rangeFrom, i)
+          const label = slots <= 7 ? fmtWeekday(date) : String(date.getDate())
           return (
             <text
               key={i}
@@ -171,22 +170,10 @@ function startOfDay(d: Date): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
 }
 
-/** Days between the first and last point (0 when fewer than two). */
-function spanDays(points: ReportPoint[]): number {
-  if (points.length < 2) return 0
-  const a = startOfDay(points[0].startedAt)
-  const b = startOfDay(points[points.length - 1].startedAt)
-  return Math.floor((b - a) / 86_400_000)
-}
-
-/** Calendar date a slot represents: the last point sits in the last slot. */
-function dateForSlot(points: ReportPoint[], slot: number, slots: number, span: number): Date {
-  const anchor = points.length
-    ? startOfDay(points[points.length - 1].startedAt)
-    : startOfDay(new Date())
-  const d = new Date(anchor)
-  d.setDate(d.getDate() - (slots - 1 - slot))
-  void span
+/** Calendar date of slot i: the range start plus i days. */
+function dateForSlot(rangeFrom: Date, slot: number): Date {
+  const d = new Date(startOfDay(rangeFrom))
+  d.setDate(d.getDate() + slot)
   return d
 }
 

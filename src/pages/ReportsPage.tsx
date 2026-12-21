@@ -98,6 +98,7 @@ export function ReportsPage() {
               points={points}
               metric="kcal"
               slots={REPORT_DAYS[kind]}
+              rangeFrom={range.from}
               title={S.reports.kcalChart}
             />
           </section>
@@ -106,6 +107,7 @@ export function ReportsPage() {
               points={points}
               metric="protein"
               slots={REPORT_DAYS[kind]}
+              rangeFrom={range.from}
               title={S.reports.proteinChart}
             />
           </section>
