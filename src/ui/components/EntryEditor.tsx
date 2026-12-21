@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { scaleMacros, type Entry } from '../../domain'
-import { fmtAmount, fmtGrams, fmtKcal, fromLocalInput, toLocalInput } from '../format'
+import { fmtAmount, fmtGrams, fmtKcal, fromLocalInput, parseDecimal, toLocalInput } from '../format'
 import { S } from '../strings'
 import { Button } from './Button'
-import { Field, Input, Row } from './Field'
+import { DecimalInput, Field, Input, Row } from './Field'
 import s from './FoodPicker.module.css'
 
 interface Props {
@@ -17,7 +17,7 @@ export function EntryEditor({ entry, onSave, onDelete }: Props) {
   const [time, setTime] = useState(toLocalInput(entry.eatenAt))
   const [busy, setBusy] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const amt = Number(amount)
+  const amt = parseDecimal(amount)
   const at = fromLocalInput(time)
   const valid = Number.isFinite(amt) && amt > 0 && at !== null
   const preview = valid ? scaleMacros(entry.macros, entry.amount, amt) : entry.macros
@@ -35,14 +35,7 @@ export function EntryEditor({ entry, onSave, onDelete }: Props) {
       </div>
       <Row>
         <Field label={`${S.entry.amount} (${entry.unit})`}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
+          <DecimalInput value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
         <Field label={S.entry.time}>
           <Input type="datetime-local" value={time} onChange={(e) => setTime(e.target.value)} />

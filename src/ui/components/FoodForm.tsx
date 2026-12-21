@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { findDuplicateFood, proteinDensity, type Food, type Unit } from '../../domain'
 import { foodLabel, type FoodInput } from '../../data/foods'
-import { fmtGrams } from '../format'
+import { fmtGrams, parseDecimal } from '../format'
 import { S } from '../strings'
 import { Button } from './Button'
-import { Field, Inline, Input, Row, Segment } from './Field'
+import { DecimalInput, Field, Inline, Input, Row, Segment } from './Field'
 
 interface Props {
   initial?: Food
@@ -36,11 +36,11 @@ export function FoodForm({ initial, others, kinds, onSubmit, onDelete }: Props) 
   const [confirm, setConfirm] = useState(false)
 
   const nums = {
-    per: Number(perAmount),
-    kcal: Number(kcal || 0),
-    protein: Number(protein || 0),
-    fat: Number(fat || 0),
-    carbs: Number(carbs || 0),
+    per: parseDecimal(perAmount),
+    kcal: parseDecimal(kcal),
+    protein: parseDecimal(protein),
+    fat: parseDecimal(fat),
+    carbs: parseDecimal(carbs),
   }
   const numbersOk =
     Number.isFinite(nums.per) &&
@@ -100,14 +100,7 @@ export function FoodForm({ initial, others, kinds, onSubmit, onDelete }: Props) 
       </Field>
       <Row>
         <Field label={S.foods.per}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={perAmount}
-            onChange={(e) => setPerAmount(e.target.value)}
-          />
+          <DecimalInput value={perAmount} onChange={(e) => setPerAmount(e.target.value)} />
         </Field>
         <Field label=" ">
           <Segment value={unit} options={units} onChange={changeUnit} ariaLabel="unit" />
@@ -115,46 +108,18 @@ export function FoodForm({ initial, others, kinds, onSubmit, onDelete }: Props) 
       </Row>
       <Row>
         <Field label={S.foods.kcal}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={kcal}
-            onChange={(e) => setKcal(e.target.value)}
-          />
+          <DecimalInput value={kcal} onChange={(e) => setKcal(e.target.value)} />
         </Field>
         <Field label={S.foods.protein}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={protein}
-            onChange={(e) => setProtein(e.target.value)}
-          />
+          <DecimalInput value={protein} onChange={(e) => setProtein(e.target.value)} />
         </Field>
       </Row>
       <Row>
         <Field label={S.foods.fat}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={fat}
-            onChange={(e) => setFat(e.target.value)}
-          />
+          <DecimalInput value={fat} onChange={(e) => setFat(e.target.value)} />
         </Field>
         <Field label={S.foods.carbs}>
-          <Input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={carbs}
-            onChange={(e) => setCarbs(e.target.value)}
-          />
+          <DecimalInput value={carbs} onChange={(e) => setCarbs(e.target.value)} />
         </Field>
       </Row>
       <Inline>

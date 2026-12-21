@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { proteinDensity, scaleMacros, type Food } from '../../domain'
 import { foodLabel } from '../../data/foods'
-import { fmtGrams, fmtKcal, fromLocalInput, toLocalInput } from '../format'
+import { fmtGrams, fmtKcal, fromLocalInput, parseDecimal, toLocalInput } from '../format'
 import { matchesFood } from '../foodSearch'
 import { S } from '../strings'
 import { Button } from './Button'
-import { Field, Input, Row } from './Field'
+import { DecimalInput, Field, Input, Row } from './Field'
 import { IconPlus } from './Icons'
 import s from './FoodPicker.module.css'
 
@@ -69,7 +69,7 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
     )
   }
 
-  const amt = Number(amount)
+  const amt = parseDecimal(amount)
   const valid = Number.isFinite(amt) && amt > 0 && fromLocalInput(time) !== null
   const preview = valid ? scaleMacros(food.macros, food.per.amount, amt) : null
 
@@ -89,15 +89,7 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
       </div>
       <Row>
         <Field label={`${S.entry.amount} (${food.per.unit})`}>
-          <Input
-            autoFocus
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
+          <DecimalInput autoFocus value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
         <Field label={S.entry.time}>
           <Input type="datetime-local" value={time} onChange={(e) => setTime(e.target.value)} />

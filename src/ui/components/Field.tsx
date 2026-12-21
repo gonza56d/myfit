@@ -23,6 +23,15 @@ export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={s.control} {...props} />
 }
 
+/**
+ * Number entry that accepts "30.5" and "30,5". A text input on purpose: iOS shows the locale's
+ * decimal key (a comma in Spanish regions) and type="number" then reads the value as empty.
+ * Parse with `parseDecimal`.
+ */
+export function DecimalInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  return <Input type="text" inputMode="decimal" autoComplete="off" {...props} />
+}
+
 export function Row({ children }: { children: ReactNode }) {
   return <div className={s.row}>{children}</div>
 }

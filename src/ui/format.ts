@@ -40,3 +40,8 @@ export function fromLocalInput(s: string): Date | null {
   const d = new Date(s)
   return Number.isNaN(d.getTime()) ? null : d
 }
+
+/** "30,5" or "30.5" → 30.5; "" → 0; anything else non-numeric → NaN. */
+export function parseDecimal(v: string): number {
+  return Number(v.trim().replace(',', '.'))
+}
