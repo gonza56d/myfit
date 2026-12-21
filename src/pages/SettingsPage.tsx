@@ -76,7 +76,7 @@ export function SettingsPage() {
         <h2 className="h2">{S.settings.about}</h2>
         <p className="faint small">{S.settings.install}</p>
         <p className="faint small">
-          {S.settings.version} {__APP_VERSION__}
+          {S.settings.version} {__APP_VERSION__} ({__BUILD_ID__})
           {usingEmulators ? ` · ${S.settings.emulators}` : ''}
         </p>
       </section>
