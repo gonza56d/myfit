@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// MyFit — every document lives under users/{uid}; the path segment is the owner.
+// A signed-in user can read and write only their own subtree. Nothing else exists.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if false;
+
+      match /{document=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

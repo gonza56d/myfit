@@ -1,0 +1,203 @@
+/* MyFit design tokens — purple dark theme. green = good, red = bad, amber = alcohol kcal.
+   Series colours are validated for CVD on both surfaces (see vault: "Visual language"). */
+:root {
+  color-scheme: dark;
+  --bg: #120b1f;
+  --surface-1: #1b1130;
+  --surface-2: #231846;
+  --surface-3: #2d2059;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-1: #f5f3ff;
+  --text-2: #b8acd9;
+  --text-3: #8b7bb0;
+  --accent: #a78bfa;
+  --accent-strong: #b9a3ff;
+  --on-accent: #16102a;
+  --accent-ring: rgba(167, 139, 250, 0.35);
+  --series-food: #8b5cf6;
+  --series-alcohol: #d97706;
+  --track: #2a1d54;
+  --good: #34d399;
+  --bad: #f87171;
+  --grid: #2b2050;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --tabbar-h: 64px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+}
+::selection {
+  background: var(--accent-ring);
+}
+
+/* layout */
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px
+    calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 16px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.muted {
+  color: var(--text-2);
+}
+.faint {
+  color: var(--text-3);
+}
+.small {
+  font-size: 13px;
+}
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+.good {
+  color: var(--good);
+}
+.bad {
+  color: var(--bad);
+}
+.center {
+  text-align: center;
+}
+.empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
+  z-index: 15;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.banner {
+  padding: 8px 14px;
+  border-radius: var(--radius-m);
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+}
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.swatch.food {
+  background: var(--series-food);
+}
+.swatch.alcohol {
+  background: var(--series-alcohol);
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+  margin: 24px auto;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

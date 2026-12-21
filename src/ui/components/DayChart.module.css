@@ -1,0 +1,82 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.axis {
+  fill: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ref {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.refLabel {
+  fill: var(--text-2);
+  font-size: 11px;
+}
+.food {
+  fill: var(--series-food);
+}
+.alcohol {
+  fill: var(--series-alcohol);
+}
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.selected .food {
+  fill: var(--accent);
+}
+.marker {
+  fill: var(--text-3);
+}
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.detail {
+  font-size: 13px;
+  color: var(--text-2);
+  min-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  text-align: right;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+}
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+.table th {
+  color: var(--text-3);
+  font-weight: 600;
+}
+summary {
+  cursor: pointer;
+  color: var(--text-3);
+  font-size: 13px;
+}
