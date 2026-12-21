@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { proteinDensity, scaleMacros, type Food } from '../../domain'
 import { foodLabel } from '../../data/foods'
 import { fmtGrams, fmtKcal, fromLocalInput, toLocalInput } from '../format'
-import { matchesFood, readRecent, rememberRecent } from '../foodSearch'
+import { matchesFood } from '../foodSearch'
 import { S } from '../strings'
 import { Button } from './Button'
 import { Field, Input, Row } from './Field'
@@ -22,11 +22,6 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
   const [amount, setAmount] = useState('')
   const [time, setTime] = useState(toLocalInput(defaultTime))
   const [busy, setBusy] = useState(false)
-
-  const recent = useMemo(() => {
-    const ids = readRecent()
-    return ids.map((id) => foods.find((f) => f.id === id)).filter((f): f is Food => !!f)
-  }, [foods])
 
   const filtered = useMemo(() => foods.filter((f) => matchesFood(f, q)), [foods, q])
   const groups = useMemo(() => {
@@ -57,14 +52,6 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
           inputMode="search"
         />
         <div className={s.list}>
-          {!q && recent.length > 0 ? (
-            <>
-              <div className={s.group}>Recent</div>
-              {recent.map((f) => (
-                <FoodItem key={`r-${f.id}`} food={f} onPick={() => pick(f)} />
-              ))}
-            </>
-          ) : null}
           {groups.map(([kind, items]) => (
             <div key={kind}>
               <div className={s.group}>{kind}</div>
@@ -133,7 +120,6 @@ export function FoodPicker({ foods, defaultTime, onAdd, onCreateFood }: Props) {
           setBusy(true)
           try {
             await onAdd(food, amt, at)
-            rememberRecent(food.id)
           } finally {
             setBusy(false)
           }
