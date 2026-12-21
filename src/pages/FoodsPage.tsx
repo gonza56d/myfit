@@ -37,6 +37,7 @@ export function FoodsPage() {
         inputMode="search"
       />
       {foods.loading ? <div className="spinner" /> : null}
+      {foods.error ? <p className="empty">{S.common.error}</p> : null}
       {foods.data && foods.data.length === 0 ? <p className="empty">{S.foods.empty}</p> : null}
       {foods.data && foods.data.length > 0 && groups.length === 0 ? (
         <p className="empty">{S.foods.noMatch}</p>

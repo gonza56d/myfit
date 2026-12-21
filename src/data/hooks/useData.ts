@@ -1,5 +1,5 @@
 import { limit, orderBy, query } from 'firebase/firestore'
-import type { Day, Entry, Food, Profile } from '../../domain'
+import { sortFoods, type Day, type Entry, type Food, type Profile } from '../../domain'
 import { toDay, toEntry, toFood, toProfile } from '../mappers'
 import { dayRef, daysCol, entriesCol, foodsCol, profileRef } from '../paths'
 import { useDoc, useQuery, type Loadable } from './useSnapshot'
@@ -9,11 +9,8 @@ export function useProfile(uid: string): Loadable<Profile> {
 }
 
 export function useFoods(uid: string): Loadable<Food[]> {
-  return useQuery(
-    query(foodsCol(uid), orderBy('kindKey'), orderBy('subkind')),
-    (snap) => snap.docs.map(toFood),
-    uid,
-  )
+  // No server-side order: two orderBy fields would need a composite index (see domain/foods.ts).
+  return useQuery(foodsCol(uid), (snap) => sortFoods(snap.docs.map(toFood)), uid)
 }
 
 /** Newest first. */

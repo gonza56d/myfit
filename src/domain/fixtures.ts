@@ -1,4 +1,4 @@
-import type { Day, Entry, Macros } from './types'
+import type { Day, Entry, Food, Macros } from './types'
 import { normaliseKind } from './warnings'
 
 let seq = 0
@@ -36,5 +36,20 @@ export function day(partial: Partial<Day> & { startedAt: Date }): Day {
     totals: partial.totals ?? { kcal: 0, alcoholKcal: 0, protein: 0, fat: 0, carbs: 0 },
     entryCount: partial.entryCount ?? 0,
     activities: partial.activities ?? [],
+  }
+}
+
+export function food(partial: Partial<Food> & { id: string }): Food {
+  const kind = partial.kind ?? 'Carne roja'
+  return {
+    kind,
+    subkind: 'Bola de lomo',
+    kindKey: normaliseKind(kind),
+    per: { amount: 100, unit: 'g' },
+    macros: { kcal: 125, protein: 22, fat: 4, carbs: 0 },
+    isAlcohol: false,
+    createdAt: at(8),
+    updatedAt: at(8),
+    ...partial,
   }
 }

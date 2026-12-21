@@ -206,12 +206,18 @@ export function DayPage() {
 
       {picking ? (
         <Sheet title={S.day.addFood} onClose={closePicker}>
-          <FoodPicker
-            foods={foods.data ?? []}
-            defaultTime={picking}
-            onAdd={onAdd}
-            onCreateFood={() => navigate('/foods/new')}
-          />
+          {foods.error ? (
+            <p className="empty">{S.common.error}</p>
+          ) : foods.loading ? (
+            <div className="spinner" />
+          ) : (
+            <FoodPicker
+              foods={foods.data ?? []}
+              defaultTime={picking}
+              onAdd={onAdd}
+              onCreateFood={() => navigate('/foods/new')}
+            />
+          )}
         </Sheet>
       ) : null}
 
