@@ -93,6 +93,9 @@ Rules that are easy to get wrong (each has a decision note in the vault):
   splits the kcal bar into food vs alcohol.
 - **Warning**: a food `kind` above 33 % of the day's **kcal objective** gets a
   subtle marker. Nothing in the app alarms, nags or moralises.
+- **Foods are unique by (kind, subkind)** per user, compared normalised
+  (`normaliseKind` on both). The form refuses a duplicate and names the
+  existing food; nothing is deduplicated silently.
 - **No composite indexes**: at most one `orderBy` field per query (plus
   `limit`). Sort small per-user lists on the client in `src/domain/`. The
   emulator does not enforce indexes, so a two-field order only fails in prod.

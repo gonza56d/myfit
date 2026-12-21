@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { proteinDensity, type Food, type Unit } from '../../domain'
-import type { FoodInput } from '../../data/foods'
+import { findDuplicateFood, proteinDensity, type Food, type Unit } from '../../domain'
+import { foodLabel, type FoodInput } from '../../data/foods'
 import { fmtGrams } from '../format'
 import { S } from '../strings'
 import { Button } from './Button'
@@ -8,6 +8,8 @@ import { Field, Inline, Input, Row, Segment } from './Field'
 
 interface Props {
   initial?: Food
+  /** The user's other foods; (kind, subkind) must not collide with any of them. */
+  others: Food[]
   kinds: string[]
   onSubmit: (input: FoodInput) => Promise<void> | void
   onDelete?: () => Promise<void> | void
@@ -19,7 +21,7 @@ const units: { value: Unit; label: string }[] = [
   { value: 'unit', label: S.foods.unit.unit },
 ]
 
-export function FoodForm({ initial, kinds, onSubmit, onDelete }: Props) {
+export function FoodForm({ initial, others, kinds, onSubmit, onDelete }: Props) {
   const [kind, setKind] = useState(initial?.kind ?? '')
   const [subkind, setSubkind] = useState(initial?.subkind ?? '')
   const [unit, setUnit] = useState<Unit>(initial?.per.unit ?? 'g')
@@ -51,6 +53,8 @@ export function FoodForm({ initial, kinds, onSubmit, onDelete }: Props) {
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (!kind.trim() || !subkind.trim()) return setError(S.foods.required)
+    const dup = findDuplicateFood(others, kind, subkind, initial?.id)
+    if (dup) return setError(S.foods.duplicate(foodLabel(dup)))
     if (!numbersOk) return setError(S.foods.invalidNumbers)
     setError('')
     setBusy(true)

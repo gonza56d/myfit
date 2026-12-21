@@ -40,6 +40,7 @@ export function FoodEditPage() {
         <FoodForm
           key={food?.id ?? 'new'}
           initial={food}
+          others={(foods.data ?? []).filter((f) => f.id !== food?.id)}
           kinds={kinds}
           onSubmit={async (input) => {
             if (food) await updateFood(uid, food.id, input)

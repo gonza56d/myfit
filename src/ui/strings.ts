@@ -89,6 +89,7 @@ export const S = {
     search: 'Search kind or subkind…',
     density: (g: number) => `${g} g protein / 100 kcal`,
     required: 'Kind and subkind are required.',
+    duplicate: (label: string) => `You already have ${label}. Edit that one instead.`,
     invalidNumbers: 'kcal, macros and the per amount must be numbers ≥ 0 (per amount > 0).',
   },
   reports: {
